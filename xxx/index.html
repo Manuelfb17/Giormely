@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giormely | Descanso Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- RESET Y BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f9;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* --- ENCABEZADO (FIEL A TU DISEÑO ORIGINAL) --- */
+        header {
+            background-color: #001d3d;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            padding: 20px 0 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-bottom: 1px solid rgba(77, 166, 255, 0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo-area {
+            text-align: center;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .logo-area img {
+            height: 90px;
+            filter: drop-shadow(0 0 10px rgba(77, 166, 255, 0.4));
+        }
+
+        .brand-name {
+            color: #ffffff;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        .brand-slogan {
+            color: #4da6ff;
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            width: 100%;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            opacity: 0.8;
+            cursor: pointer;
+        }
+
+        .nav-links li a:hover {
+            opacity: 1;
+            color: #4da6ff;
+        }
+
+        /* --- SISTEMA DE SECCIONES --- */
+        .page-section {
+            display: none; /* Ocultas por defecto */
+            min-height: 100vh;
+            padding-top: 220px; /* Espacio para el header fijo */
+        }
+
+        .active-section {
+            display: block; /* Solo se muestra la activa */
+        }
+
+        /* --- HERO (INICIO) --- */
+        #inicio {
+            height: 100vh;
+            background: linear-gradient(180deg, #8e9eab 0%, #eef2f3 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 150px;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 55px;
+            font-weight: 300;
+            color: #ffffff;
+            text-shadow: 0 2px 15px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .btn-premium {
+            display: inline-block;
+            padding: 18px 45px;
+            background-color: #57a9ff;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 5px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.4s;
+            box-shadow: 0 5px 15px rgba(87, 169, 255, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-premium:hover {
+            background-color: #ffffff;
+            color: #001d3d;
+            transform: translateY(-5px);
+        }
+
+        /* --- GRID DE PRODUCTOS (COLCHONES) --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #001d3d;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-tag {
+            background: #4da6ff;
+            color: white;
+            padding: 4px 12px;
+            font-size: 10px;
+            font-weight: 700;
+            border-radius: 3px;
+            text-transform: uppercase;
+        }
+
+        .product-info h3 {
+            margin: 15px 0 10px;
+            color: #001d3d;
+            font-size: 20px;
+        }
+
+        .specs {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .specs b { color: #001d3d; }
+
+        .btn-contacto {
+            display: block;
+            text-align: center;
+            background: #001d3d;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .btn-contacto:hover {
+            background: #4da6ff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo-area" onclick="showSection('inicio')">
+                <img src="FT/LOGO11.png" alt="Giormely Logo">
+                <div class="brand-name">Giormely</div>
+                <div class="brand-slogan">Duerme, Sueña, Vive Mejor</div>
+            </div>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a onclick="showSection('Camas')">Camas</a></li>
+                    <li><a onclick="showSection('inicio')">Almohadas</a></li>
+                    <li><a onclick="showSection('inicio')">Packs de Descanso</a></li>
+                    <li><a onclick="showSection('inicio')">Garantía</a></li>
+                    <li><a onclick="showSection('inicio')">Nosotros</a></li>
+                    <li><a onclick="showSection('inicio')">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="inicio" class="page-section active-section" style="padding-top:0;">
+        <div class="hero-content">
+            <h1>Tu descanso ideal te espera</h1>
+            <button class="btn-premium" onclick="showSection('Camas')">Ver Colección 2026</button>
+        </div>
+    </section>
+
+    <section id="Camas" class="page-section">
+        <div class="container">
+            <h2 class="section-title">Nuestras Camas</h2>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="FT/CAMA 1.jpg" alt="Colchón 1">
+                    <div class="product-info">
+                        <span class="product-tag">Premium</span>
+                        <h3>Giormely Luxury</h3>
+                        <div class="specs">
+                            <p><b>Resortes:</b> Pocket Independientes.</p>
+                            <p><b>Tela:</b> Algodón Orgánico.</p>
+                        </div>
+                        <a href="#" class="btn-contacto">Consultar WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="FT/CAMA 2.jpg" alt="Colchón 2">
+                    <div class="product-info">
+                        <span class="product-tag">Ortopédico</span>
+                        <h3>Giormely Health</h3>
+                        <div class="specs">
+                            <p><b>Firmeza:</b> Alta para soporte lumbar.</p>
+                            <p><b>Garantía:</b> 10 años.</p>
+                        </div>
+                        <a href="#" class="btn-contacto">Consultar WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="FT/CAMA 3.jpg" alt="Colchón 3">
+                    <div class="product-info">
+                        <span class="product-tag">Más Vendido</span>
+                        <h3>Giormely Comfort</h3>
+                        <div class="specs">
+                            <p><b>Material:</b> Espuma Memory Foam.</p>
+                            <p><b>Nivel:</b> Intermedio.</p>
+                        </div>
+                        <a href="#" class="btn-contacto">Consultar WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="FT/CAMA 4.jpg" alt="Colchón 4">
+                    <div class="product-info">
+                        <span class="product-tag">Innovación</span>
+                        <h3>Giormely Bio-Cool</h3>
+                        <div class="specs">
+                            <p><b>Tecnología:</b> Gel refrescante.</p>
+                            <p><b>Ideal para:</b> Zonas calurosas.</p>
+                        </div>
+                        <a href="#" class="btn-contacto">Consultar WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="FT/CAMA 5.jpg" alt="Colchón 5">
+                    <div class="product-info">
+                        <span class="product-tag">Hotelero</span>
+                        <h3>Giormely Grand Suite</h3>
+                        <div class="specs">
+                            <p><b>Altura:</b> 35cm de puro confort.</p>
+                            <p><b>Acabado:</b> Eurotop Acolchado.</p>
+                        </div>
+                        <a href="#" class="btn-contacto">Consultar WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(sec => sec.classList.remove('active-section'));
+
+            // Mostrar la seleccionada
+            const active = document.getElementById(sectionId);
+            active.classList.add('active-section');
+
+            // Subir al inicio de la página
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
